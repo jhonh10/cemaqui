@@ -1,0 +1,184 @@
+---
+// El visitante opera la máquina: 64 horas, ocho tramos de zanja, uno por día.
+import { WIDE, GROUND, HEIGHT, DEPTH, pose, transforms, segment, mound } from "../lib/digger";
+const p = pose(64, WIDE);
+const t = transforms(p, WIDE);
+const days = [0, 1, 2, 3, 4, 5, 6, 7];
+---
+
+<div class="overflow-hidden rounded-2xl bg-surface" data-digger>
+  <svg
+    viewBox={`0 0 ${WIDE.width} ${HEIGHT}`}
+    class="block w-full"
+    role="img"
+    aria-label="Una retroexcavadora abre una zanja de ocho tramos, uno por cada día del programa"
+  >
+    <g data-mounds>
+      {days.map((i) => (
+        <g transform={segment(i, WIDE)}>
+          <path data-mound d="M0 0 C.2 0 .3 -1 .5 -1 S.8 0 1 0Z" fill="#313131" transform={mound(p.mounds[i], WIDE)} />
+        </g>
+      ))}
+    </g>
+    <rect x="0" y={GROUND} width={WIDE.width} height={HEIGHT - GROUND} fill="#313131" />
+    <rect data-part="trench" width="1" height="1" fill="#131209" transform={t.trench} />
+    {days.map((i) => (
+      <g data-seg class="seg is-done" transform={segment(i, WIDE)}>
+        <rect data-line class="line" x="2" y={DEPTH} width={WIDE.seg - 4} height="4" fill="#FFD000" />
+        <text data-label x={WIDE.seg / 2} y={DEPTH + 32} text-anchor="middle"><tspan class="word">Día </tspan>{i + 1}</text>
+      </g>
+    ))}
+    <g data-part="machine" transform={t.machine}>
+      <!-- chasis y orugas -->
+      <rect x="4" y="-44" width="172" height="44" rx="22" fill="#000" stroke="#FFD000" stroke-width="6" />
+      <circle cx="28" cy="-22" r="9" fill="#FFD000" /><circle cx="152" cy="-22" r="9" fill="#FFD000" />
+      <circle cx="62" cy="-14" r="5" fill="#FFD000" /><circle cx="90" cy="-14" r="5" fill="#FFD000" /><circle cx="118" cy="-14" r="5" fill="#FFD000" />
+      <rect x="66" y="-58" width="52" height="14" fill="#131209" />
+      <!-- cuerpo -->
+      <path d="M18 -58 H186 Q194 -58 194 -66 V-98 Q194 -108 184 -108 H112 V-100 H18Z" fill="#FFD000" />
+      <path d="M150 -92 H180 M150 -82 H180 M150 -72 H180" stroke="#131209" stroke-width="4" />
+      <!-- cabina -->
+      <path d="M50 -58 V-122 Q50 -154 74 -154 H112 Q120 -154 120 -146 V-58Z" fill="#FFD000" />
+      <path d="M60 -92 V-120 Q60 -144 76 -144 H110 V-92Z" fill="#131209" />
+      <!-- operador -->
+      <circle cx="90" cy="-119" r="8" fill="#B5B3A8" /><path d="M80 -121 a10 10 0 0 1 20 0Z" fill="#FFF" />
+      <path d="M78 -92 Q78 -108 90 -108 T102 -92Z" fill="#B5B3A8" />
+      <!-- brazo -->
+      <g data-part="boom" transform={t.boom}>
+        <g data-part="stick" transform={t.stick}>
+          <g data-part="bucket" transform={t.bucket}>
+            <path data-soil d="M14 6 Q34 22 26 46 L-4 48 Q-20 28 4 6Z" fill="#6B675A" opacity={p.soil} />
+            <path d="M-6 -6 C-36 6 -36 46 -4 54 L28 47 L22 40 L0 42 C-16 38 -14 16 10 8 L8 -4Z" fill="#B5B3A8" />
+          </g>
+          <path d="M-20 -9 L0 -13 L110 -7 V7 L0 11 L-20 7Z" fill="#FFD000" />
+          <circle cx="110" cy="0" r="5" fill="#131209" />
+        </g>
+        <!-- pluma quebrada: se arquea por encima de la línea entre pasadores -->
+        <path d="M-4 10 L0 -10 L62 20 L150 -9 L153 9 L64 44Z" data-boom fill="#FFD000" />
+        <circle cx="0" cy="0" r="6" fill="#131209" /><circle cx="150" cy="0" r="6" fill="#131209" />
+      </g>
+    </g>
+  </svg>
+
+  <div class="control p-200 md:p-400">
+    <div class="flex items-baseline justify-between gap-200">
+      <label for="mando" class="title-3 whitespace-nowrap md:title-2">Mueve el control</label>
+      <output for="mando" class="heading-6 whitespace-nowrap text-brand md:heading-5" data-out>64 de 64 horas</output>
+    </div>
+    <input id="mando" class="range" type="range" min="0" max="64" step="1" value="64" aria-valuetext="Día 8, 64 de 64 horas" />
+  </div>
+</div>
+
+<style>
+  .seg text { font-size: 14px; line-height: 20px; font-weight: 500; fill: #b5b3a8; transition: fill 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .seg .line { opacity: 0; transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .seg.is-done text { fill: #fff; }
+  .seg.is-done .line { opacity: 1; }
+  @media (max-width: 767px) { .seg text { font-size: 18px; } .seg .word { display: none; } }
+
+  :global(html:not(.js)) .control { display: none; }
+  .range { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 48px; margin-top: 8px; background: transparent; cursor: grab; touch-action: pan-y; border-radius: 8px; }
+  .range:active { cursor: grabbing; }
+  .range::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: #313131; }
+  .range::-moz-range-track { height: 8px; border-radius: 4px; background: #313131; }
+  .range::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: 32px; margin-top: -12px; border-radius: 8px; background: #ffd000; transition: background-color 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .range::-moz-range-thumb { width: 48px; height: 32px; border: 0; border-radius: 8px; background: #ffd000; }
+  .range:hover::-webkit-slider-thumb { background: #ffdf4d; }
+  .range:active::-webkit-slider-thumb { transform: scale(0.98); }
+</style>
+
+<script>
+  import { WIDE, NARROW, HEIGHT, pose, transforms, segment, mound } from "../lib/digger";
+
+  document.querySelectorAll<HTMLElement>("[data-digger]").forEach((root) => {
+    const svg = root.querySelector("svg")!;
+    const input = root.querySelector<HTMLInputElement>("input")!;
+    const out = root.querySelector<HTMLOutputElement>("[data-out]")!;
+    const parts = [...svg.querySelectorAll<SVGElement>("[data-part]")];
+    const mounds = [...svg.querySelectorAll<SVGElement>("[data-mound]")];
+    const segs = [...svg.querySelectorAll<SVGElement>("[data-seg]")];
+    const soil = svg.querySelector("[data-soil]")!;
+    const small = matchMedia("(max-width: 767px)");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+    let scene = WIDE;
+    let shown = 64;
+    let target = 64;
+    let auto = false;
+    let frame = 0;
+    let last = 0;
+
+    const draw = () => {
+      const p = pose(shown, scene);
+      const t = transforms(p, scene) as Record<string, string>;
+      parts.forEach((el) => el.setAttribute("transform", t[el.dataset.part!]));
+      mounds.forEach((el, i) => el.setAttribute("transform", mound(p.mounds[i], scene)));
+      soil.setAttribute("opacity", String(p.soil));
+      segs.forEach((el, i) => el.classList.toggle("is-done", shown >= (i + 0.6) * 8));
+    };
+
+    const label = (h: number) => {
+      const hours = Math.round(h);
+      out.textContent = `${hours} de 64 horas`;
+      input.setAttribute("aria-valuetext", `Día ${Math.max(1, Math.ceil(hours / 8))}, ${hours} de 64 horas`);
+    };
+
+    // El brazo persigue al control y frena al llegar.
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (auto) {
+        target = Math.min(64, target + dt * 7);
+        input.value = String(target);
+        label(target);
+        if (target === 64) auto = false;
+      }
+      shown += (target - shown) * (1 - Math.exp(-dt * 7));
+      if (!auto && Math.abs(target - shown) < 0.01) shown = target;
+      draw();
+      frame = auto || shown !== target ? requestAnimationFrame(tick) : 0;
+    };
+    const run = () => {
+      if (still.matches) { shown = target; draw(); return; }
+      if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    };
+
+    const layout = () => {
+      scene = small.matches ? NARROW : WIDE;
+      svg.setAttribute("viewBox", `0 0 ${scene.width} ${HEIGHT}`);
+      segs.forEach((el, i) => {
+        el.setAttribute("transform", segment(i, scene));
+        el.querySelector("[data-line]")!.setAttribute("width", String(scene.seg - 4));
+        el.querySelector("[data-label]")!.setAttribute("x", String(scene.seg / 2));
+      });
+      mounds.forEach((el, i) => el.parentElement!.setAttribute("transform", segment(i, scene)));
+      draw();
+    };
+
+    input.addEventListener("input", () => {
+      auto = false;
+      io.disconnect();
+      target = Number(input.value);
+      label(target);
+      run();
+    });
+
+    // Demostración única al entrar en pantalla. Se cancela al tomar el control.
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      auto = true;
+      run();
+    }, { threshold: 0.5 });
+
+    input.value = "64";
+    if (!still.matches) {
+      shown = target = 0;
+      input.value = "0";
+      label(0);
+      io.observe(root);
+    }
+    small.addEventListener("change", layout);
+    layout();
+  });
+</script>

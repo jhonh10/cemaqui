@@ -1,140 +1,235 @@
 ---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
 import Layout from "../layouts/Layout.astro";
-import { Image, Picture } from "astro:assets";
-import localHeroImage from "../assets/images/main-hero.jpeg";
-import localRetroImage from "../assets/images/retro-oruga.jpeg";
-import localRetroLlantasImage from "../assets/images/retro-llantas.jpeg";
-import localCargadorFrontalImage from "../assets/images/cargador-frontal.jpeg";
-import localMiniCargadorImage from "../assets/images/mini-cargador.jpeg";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
 import Card from "../components/Card.astro";
+import Digger from "../components/Digger.astro";
+import Tagline from "../components/Tagline.astro";
 import WhatsappButton from "../components/WhatsappButton.astro";
+import heroImage from "../assets/images/propuesta/hero-cargador.jpg";
+import logo from "../assets/images/propuesta/logo.png";
+import { machines, faqs } from "../data";
+
+const benefits = [
+  {
+    title: "La máquina es solo para ti",
+    body: "No haces fila ni compartes turno. La máquina y el instructor están disponibles para ti durante todo el proceso.",
+  },
+  {
+    title: "Practicas en campo real",
+    body: "Trabajas sobre terreno y con maquinaria real, no en un simulador ni en un salón.",
+  },
+  {
+    title: "Cuatro máquinas en un programa",
+    body: "Te certificas como operador múltiple: retro de llantas, retro de oruga, cargador frontal y minicargador.",
+  },
+];
+
+const steps = [
+  {
+    title: "Escríbenos",
+    body: "Cuéntanos por WhatsApp si quieres el programa completo o una sola máquina.",
+  },
+  {
+    title: "Recibe la información",
+    body: "Te respondemos en menos de 4 horas con el valor, los requisitos y las fechas.",
+  },
+  {
+    title: "Empieza a practicar",
+    body: "Acordamos tu fecha y pasas a la cabina con tu instructor.",
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+const wrap = "mx-auto max-w-page px-200 md:px-400";
 ---
 
-<Layout title="Cursos de maquinaria pesada | CEMAQUI">
-  <main class="w-auto md:w-3/4 m-auto p-2">
-    <h1
-      class="text-2xl lg:text-4xl text-center text-white uppercase font-bold animate-fade-down"
-    >
-      Todo lo que necesitas para formarte como un operador de <span
-        class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"
-        >Maquinaria Pesada</span
-      >
-    </h1>
-    <p class="text-white text-base text-center p-3 mb-5 leading-6">
-      Si estas interesado en aplicar a diversos trabajos del sector construcción
-      este programa es para ti. <span class="hidden sm:inline-block"
-        >El centro de enseñanza para operadores de maquinaria pesada con + 10
-        años de experiencia te llevara de cero a ser un operador completamente
-        capacitado</span
-      >
-    </p>
-    <section id="hero" class="mb-4">
-      <div class="w-full">
-        <div class="grid lg:grid-cols-2 grid-cols-1 gap-6">
-          <div>
-            <Image
-              src={localHeroImage}
-              alt="retroexcavadora cursos en bogotá y cundinamarca"
-              class="rounded-md animate-fade-down"
-              loading="eager"
-              widths={[240, 480, 620, localHeroImage.width]}
-              sizes={`(max-width: 360px) 240px, (max-width: 720px) 480px, (max-width: 1680px) 620px, ${localHeroImage.width}px`}
-              quality={70}
-            />
-          </div>
-          <div class="flex flex-col justify-evenly animate-fade-left">
-            <h2
-              class="text-primary text-center font-bold uppercase text-lg md:text-2xl mb-3 leading-6"
-            >
-              ¿Que beneficios tendras al elegir nuestro programa?
-            </h2>
-            <div>
-              <ul class="text-white list-circle p-5 animate-fade-up">
-                <li class="text-left mb-4">
-                  Certificado como operador multiple en (retro de llantas, retro
-                  de oruga, cargador frontal y mini-cargador).
-                </li>
-                <li class="text-left mb-4">
-                  Realizaras las practicas en campo real con maquinaria real.
-                </li>
-                <li class="text-left mb-4">
-                  Programa personalizado (la maquinaria y el instructor estarán
-                  disponibles solo para ti en el proceso).
-                </li>
-                <li class="text-left mb-4">
-                  Programa intensivo (la duración del programa es de 8 dias con
-                  una intensidad diaria de 8 horas practicas).
-                </li>
-                <li class="text-left mb-4">
-                  Recibirás carnet y certificado legal que te acredita como
-                  operador (se podra validar y descargar en nuestro sitio web).
-                </li>
-              </ul>
-            </div>
-            <WhatsappButton className="animation-bounce" />
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="cursos" class="mb-4">
-      <h2
-        class="text-primary text-center text-lg md:text-3xl uppercase font-bold leading-6"
-      >
-        ¿Necesitas especializarte en una sola maquina?
-      </h2>
-      <p
-        class="w-full text-white text-center text-base md:text-lg p-3 font-medium mb-4"
-      >
-        Si estas interesado en especializarte en una sola maquina, tenemos
-        cursos especializados en:
-      </p>
-      <div class="grid md:grid-cols-2 gap-3">
-        <Card
-          title="Retroexcavadora de llantas"
-          image={localRetroLlantasImage}
-          altImg="retroexcavadora de llantas"
-          body="Curso especializado en retroexcavadora de llantas en bogotá y cundinamarca con maquinaria real y practicas en campo real."
-        />
-        <Card
-          title="Retroexcavadora de oruga"
-          image={localRetroImage}
-          altImg="retroexcavadora de oruga"
-          body="Curso especializado en retroexcavadora de oruga en bogotá y cundinamarca con maquinaria real y practicas en campo real."
-        />
-        <Card
-          title="Cargador frontal"
-          image={localCargadorFrontalImage}
-          altImg="cargador frontal"
-          body="Curso especializado en cargador frontal en bogotá y cundinamarca con maquinaria real y practicas en campo real."
-        />
-        <Card
-          title="Mini-cargador"
-          image={localMiniCargadorImage}
-          altImg="mini-cargador"
-          body="Curso especializado en mini-cargador en bogotá y cundinamarca con maquinaria real y practicas en campo real."
-        />
-      </div>
-    </section>
-    <section id="contacto">
-      <h2
-        class="text-primary text-center font-bold uppercase text-lg md:text-2xl mb-3 leading-6"
-      >
-        ¿Listo para comenzar?
-      </h2>
-      <div class="grid lg:grid-cols-2 grid-cols-1 gap-6">
-        <div>
-          <p
-            class="text-white text-center text-base md:text-lg p-3 font-medium mb-4"
-          >
-            Si estas interesado en aplicar a nuestros programas de formación, no
-            dudes en contactarnos.
+<Layout title="Curso de operador de maquinaria pesada en Bogotá | CEMAQUI">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  <Nav home />
+  <main id="contenido">
+    <section id="inicio" class={`${wrap} pt-900 md:pt-900`}>
+      <div class="flex flex-col gap-300 pt-300 md:pt-600 lg:flex-row lg:items-end lg:justify-between lg:gap-700">
+        <h1 class="hero-title heading-3 max-w-copy sm:heading-1">
+          Aprende a operar<br /> maquinaria pesada<br /> en 8 días
+        </h1>
+        <div class="flex max-w-[420px] flex-col items-start gap-300">
+          <p class="title-2 text-muted">
+            64 horas de práctica en campo real, con máquina e instructor solo para ti. Empiezas desde cero y sales certificado en cuatro equipos.
+          </p>
+          <WhatsappButton />
+          <p class="caption-1 text-muted">
+            Más de 10 años formando operadores en Bogotá y Cundinamarca
           </p>
         </div>
-        <WhatsappButton className="pulse" />
+      </div>
+      <Image
+        src={heroImage}
+        alt="Operador en la cabina de un cargador frontal amarillo con el balde en alto"
+        class="mt-400 aspect-[4/3] w-full rounded-2xl object-cover object-[60%_45%] md:mt-600 md:aspect-[16/9] md:object-[50%_35%]"
+        loading="eager"
+        fetchpriority="high"
+        widths={[480, 800, 1200, 2048]}
+        sizes="(max-width: 1200px) 94vw, 1136px"
+        quality={75}
+      />
+    </section>
+
+    <section id="programa" class={`${wrap} py-700 md:py-900`}>
+      <div class="max-w-copy" data-reveal>
+        <h2 class="heading-3 md:heading-2">A operar se aprende operando</h2>
+        <p class="title-2 pt-200 text-muted">
+          Son 64 horas de práctica en ocho días. Toma el control y mira cómo avanza la zanja, un tramo por cada día.
+        </p>
+      </div>
+      <div class="pt-500 md:pt-600" data-reveal><Digger /></div>
+      <dl class="grid gap-300 pt-500 md:grid-cols-3 md:gap-400 md:pt-600">
+        {
+          benefits.map((b) => (
+            <div data-reveal>
+              <dt class="heading-6">{b.title}</dt>
+              <dd class="body-3 pt-75 text-muted">{b.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <Tagline />
+
+    <section id="maquinas" class={`${wrap} py-700 md:py-900`}>
+      <div class="max-w-copy" data-reveal>
+        <h2 class="heading-3 md:heading-2">Las cuatro máquinas, o solo la que necesitas</h2>
+        <p class="title-2 pt-200 text-muted">
+          El programa completo las incluye todas. Si ya sabes cuál te piden en el trabajo, puedes tomar su curso especializado.
+        </p>
+      </div>
+      <ul class="grid gap-200 pt-600 md:grid-cols-2 md:gap-300">
+        {machines.map((m) => <li data-reveal><Card {...m} /></li>)}
+      </ul>
+    </section>
+
+    <section class={`${wrap} py-700 md:py-900`}>
+      <h2 class="heading-3 md:heading-2" data-reveal>Cómo empiezas</h2>
+      <ol class="grid gap-400 pt-600 md:grid-cols-3">
+        {
+          steps.map((s, i) => (
+            <li class="border-t border-line pt-300" data-reveal>
+              <span class="heading-3 text-brand" aria-hidden="true">{i + 1}</span>
+              <h3 class="heading-6 pt-200">{s.title}</h3>
+              <p class="body-3 pt-75 text-muted">{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section id="certificado" class={`${wrap} py-700 md:py-900`}>
+      <div class="grid items-center gap-600 lg:grid-cols-2 lg:gap-900">
+        <div data-reveal>
+          <h2 class="heading-3 md:heading-2">Un certificado que se puede comprobar</h2>
+          <p class="title-2 pt-200 text-muted">
+            Al terminar recibes el carnet y el certificado que te acreditan como operador. Quien te vaya a contratar puede validarlos en el sitio web de CEMAQUI, y tú puedes descargarlos cuando los necesites.
+          </p>
+        </div>
+        <figure data-reveal>
+          <div class="mx-auto flex aspect-[8/5] max-w-[480px] flex-col justify-between rounded-2xl bg-brand p-200 sm:p-300">
+            <div class="flex items-center gap-100">
+              <span class="rounded-lg bg-night p-75"><Image src={logo} alt="" width={64} height={64} class="h-400 w-400" /></span>
+              <span class="heading-6 text-[#131209]">CEMAQUI</span>
+            </div>
+            <div class="text-[#131209]">
+              <p class="heading-6 sm:heading-4">Operador múltiple</p>
+              <ul class="caption-1 grid grid-cols-2 gap-x-200 gap-y-50 pt-100">
+                <li>Retro de llantas</li><li>Retro de oruga</li><li>Cargador frontal</li><li>Minicargador</li>
+              </ul>
+            </div>
+          </div>
+          <figcaption class="caption-2 pt-200 text-center text-muted">Ilustración del carnet. El diseño real puede variar.</figcaption>
+        </figure>
       </div>
     </section>
-    <p class="text-white text-center p-3">
-      CEMAQUI © 2024 Todos los derechos reservados.
-    </p>
+
+    <section id="preguntas" class={`${wrap} py-700 md:py-900`}>
+      <div class="grid gap-500 lg:grid-cols-[2fr_3fr] lg:gap-900">
+        <h2 class="heading-3 md:heading-2" data-reveal>Preguntas frecuentes</h2>
+        <div data-reveal>
+          {
+            faqs.map((f) => (
+              <details class="faq border-b border-line">
+                <summary class="title-2 flex cursor-pointer items-center justify-between gap-300 py-200">
+                  {f.q}
+                  <Icon name="plus" class="faq-icon shrink-0 text-xl text-brand" aria-hidden="true" />
+                </summary>
+                <p class="body-3 max-w-copy pb-300 pr-400 text-muted">{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class={`${wrap} pb-700 pt-700 md:pb-900`}>
+      <div class="grid gap-600 rounded-2xl bg-surface p-300 md:p-700 lg:grid-cols-2" data-reveal>
+        <div class="flex flex-col items-start gap-300">
+          <h2 class="heading-3 md:heading-2">Tu primera hora en la cabina empieza con un mensaje</h2>
+          <p class="title-2 text-muted">Pregunta por el valor, los requisitos y las próximas fechas. Pedir información no te compromete a nada.</p>
+          <WhatsappButton />
+        </div>
+        <ul class="flex flex-col gap-300 lg:justify-self-end">
+          <li class="flex gap-100">
+            <Icon name="phone" class="shrink-0 text-2xl text-brand" aria-hidden="true" />
+            <div>
+              <h3 class="body-2">Teléfonos</h3>
+              <p class="body-3 text-muted">
+                <a class="underline-offset-4 hover:text-ink hover:underline" href="tel:+573103134073">310 313 4073</a><br />
+                <a class="underline-offset-4 hover:text-ink hover:underline" href="tel:+573134109989">313 410 9989</a>
+              </p>
+            </div>
+          </li>
+          <li class="flex gap-100">
+            <Icon name="map-pin" class="shrink-0 text-2xl text-brand" aria-hidden="true" />
+            <div>
+              <h3 class="body-2">Dirección</h3>
+              <p class="body-3 text-muted">Vereda Panamá, Soacha, Cundinamarca</p>
+            </div>
+          </li>
+          <li class="flex gap-100">
+            <Icon name="clock" class="shrink-0 text-2xl text-brand" aria-hidden="true" />
+            <div>
+              <h3 class="body-2">Horario de atención</h3>
+              <p class="body-3 text-muted">Lunes a viernes, 9:00 a. m. a 5:30 p. m.<br />Sábados, 10:00 a. m. a 2:00 p. m.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
+  <Footer />
 </Layout>
+
+<style>
+  .hero-title {
+    background: linear-gradient(to right, #ffffff, #9b9b9b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  summary { list-style: none; transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+  summary { outline-offset: 0; border-radius: 8px; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: #ffd000; }
+  .faq :global(.faq-icon) { transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .faq[open] :global(.faq-icon) { transform: rotate(45deg); }
+  @media (prefers-reduced-motion: reduce) { .faq :global(.faq-icon) { transition: none; } }
+</style>
