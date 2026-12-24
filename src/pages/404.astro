@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Página no encontrada | CEMAQUI" noindex>
+  <Nav />
+  <main id="contenido" class="mx-auto flex min-h-[85vh] max-w-page flex-col items-start justify-center gap-300 px-200 pt-900 md:px-400">
+    <h1 class="heading-3 md:heading-1">Por aquí no hay obra</h1>
+    <p class="title-2 max-w-copy text-muted">
+      La página que buscas no existe o cambió de dirección. Desde el inicio puedes ver el programa y las cuatro máquinas.
+    </p>
+    <a href="/" class="btn button-md">Volver al inicio</a>
+  </main>
+  <Footer />
+</Layout>

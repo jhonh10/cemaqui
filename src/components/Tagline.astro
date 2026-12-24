@@ -1,0 +1,49 @@
+---
+const lines = [
+  "No vienes a mirar cómo opera otro.",
+  "Vienes a sentarte en la cabina, mover tierra y repetir la maniobra hasta que te salga bien.",
+];
+---
+
+<section class="mx-auto max-w-page px-200 py-700 md:px-400 md:py-900" data-tagline>
+  <div class="mx-auto flex max-w-copy flex-col gap-300">
+    {
+      lines.map((l) => (
+        <p class="heading-3 md:heading-2">
+          {l.split(" ").map((w) => (<><span class="word">{w}</span>{" "}</>))}
+        </p>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .word { transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+  :global(.js) .word:not(.is-on) { opacity: 0.3; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .word:not(.is-on) { opacity: 1; }
+  }
+</style>
+
+<script>
+  // Un solo listener limitado con requestAnimationFrame. El avance del bloque
+  // por la pantalla decide cuántas palabras están encendidas.
+  const section = document.querySelector<HTMLElement>("[data-tagline]");
+  const words = [...(section?.querySelectorAll<HTMLElement>(".word") ?? [])];
+  let queued = false;
+  let lit = 0;
+  const update = () => {
+    queued = false;
+    if (!section) return;
+    const r = section.firstElementChild!.getBoundingClientRect();
+    const start = innerHeight * 0.8;
+    const end = innerHeight * 0.45;
+    const p = (start - r.top) / (start - end + r.height * 0.5);
+    const target = Math.min(words.length, Math.floor(p * words.length));
+    while (lit < target) words[lit++].classList.add("is-on");
+  };
+  addEventListener("scroll", () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+</script>
