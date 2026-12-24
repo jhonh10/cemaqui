@@ -12,8 +12,8 @@ const link = (h: string) => (home ? h : `/${h}`);
     class="flex w-full items-center justify-between gap-300 rounded-2xl border border-line bg-[#181818]/80 p-75 backdrop-blur-xl md:w-auto md:gap-500"
   >
     <a href={home ? "#inicio" : "/"} class="flex items-center gap-75 rounded-lg px-50">
-      <Image src={logo} alt="" width={64} height={64} class="h-400 w-400" loading="eager" />
-      <span class="heading-6">CEMAQUI</span>
+      <Image src={logo} alt="" width={64} height={64} class="h-400 w-400 max-[359px]:h-300 max-[359px]:w-300" loading="eager" />
+      <span class="heading-6 max-[359px]:title-3">CEMAQUI</span>
     </a>
     <ul class="hidden items-center gap-300 md:flex">
       {
